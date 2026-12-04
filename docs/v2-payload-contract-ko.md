@@ -49,7 +49,7 @@ const result = await dcent.sign({
 | solana | ✅ | ✅ | form-D descriptor 서명 |
 | stacks | ✅ | ❌ `-32601` | |
 | stellar | ✅ (`{xdr}`) | ✅ | 지갑 허용 목록의 structured op 는 서명된다. Soroban `invokeHostFunction` 은 `sorobanData` 가 추가로 필요하며 아직 거부된다 |
-| tezos | ◐ | ❌ `-32601` | pre-forged `extra.unsignedTxBytes` 필요 |
+| tezos | ◐ | ❌ `-32601` | 송금 필드 + `extra.branch`(블록 해시) 또는 미리 만든 operation bytes `extra.unsignedTxBytes` 중 하나가 필요하다. 둘 다 없으면 `-32602` |
 | tron | ✅ | ❌ `-32601` | TRX / TRC20 transfer / approve 서명 |
 | vechain | ✅ | ❌ `-32601` | |
 | xahau | ◐ | ❌ `-32601` | `tx_json` 의 `Sequence` / `LastLedgerSequence` 완성 필요 |
@@ -663,9 +663,12 @@ form-D 는 `type` 을 **앱이 적지 않는다** — 지갑이 descriptor 를 `
     destination: 'tz1burnburnburnburnburnburnburjAYjjX',
     amount: '1000000',    // mutez (1 XTZ = 1,000,000)
     fee: '1420',
-    counter: '1',
-    gasLimit: '10600',
-    storageLimit: '300'
+    counter: '1',         // 대표값 — 앱이 체인 실값으로 채운다
+    gasLimit: '10307',
+    storageLimit: '257',
+    extra: {
+      branch: 'BLockGenesisGenesisGenesisGenesisGenesisf79b5d1CoW2'  // 대표값 — 최근 블록 해시
+    }
   }
 }
 ```

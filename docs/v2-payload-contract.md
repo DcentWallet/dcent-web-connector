@@ -48,7 +48,7 @@ const result = await dcent.sign({
 | solana | ✅ | ✅ | form-D descriptor signed |
 | stacks | ✅ | ❌ `-32601` | |
 | stellar | ✅ (`{xdr}`) | ✅ | structured ops on the wallet allowlist are signed. Soroban `invokeHostFunction` additionally needs `sorobanData` and is still rejected |
-| tezos | ◐ | ❌ `-32601` | requires a pre-forged `extra.unsignedTxBytes` |
+| tezos | ◐ | ❌ `-32601` | needs either the transfer fields + `extra.branch` (block hash) or pre-forged operation bytes in `extra.unsignedTxBytes`. With neither, `-32602` |
 | tron | ✅ | ❌ `-32601` | TRX / TRC20 transfer / approve signed |
 | vechain | ✅ | ❌ `-32601` | |
 | xahau | ◐ | ❌ `-32601` | needs `Sequence` / `LastLedgerSequence` filled into `tx_json` |
@@ -664,9 +664,12 @@ With form-D the **app does not set `type`** — the wallet composes the descript
     destination: 'tz1burnburnburnburnburnburnburjAYjjX',
     amount: '1000000',    // mutez (1 XTZ = 1,000,000)
     fee: '1420',
-    counter: '1',
-    gasLimit: '10600',
-    storageLimit: '300'
+    counter: '1',         // placeholder — the app fills the live chain value
+    gasLimit: '10307',
+    storageLimit: '257',
+    extra: {
+      branch: 'BLockGenesisGenesisGenesisGenesisGenesisf79b5d1CoW2'  // placeholder — a recent block hash
+    }
   }
 }
 ```
